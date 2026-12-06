@@ -1,0 +1,67 @@
+import pygame
+import random
+pygame.init()
+
+#Colors
+white = (255, 255, 255)
+red = (255, 0, 0)
+black = (0, 0, 0)
+
+screen_width = 900
+screen_height = 600
+#Creating Window
+gamewindow = pygame.display.set_mode((screen_width,screen_height))
+
+pygame.display.set_caption("MySnakeGame")
+pygame.display.update()
+
+# Game Specific Vriables
+exit_game = False
+game_over = False
+snake_x = 45
+snake_y = 55
+snake_size = 10
+velocity_x = 0
+velocity_y = 0
+fps = 30
+
+food_x = random.randint(0,screen_width)
+food_y = random.randint(0,screen_height)
+
+clock = pygame.time.Clock()
+
+#Game Looop
+while not exit_game:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            exit_game = True
+
+
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_RIGHT:
+                velocity_x =  2
+                velocity_y = 0
+            if event.key == pygame.K_LEFT:
+                velocity_x = - 2
+                velocity_y = 0
+            if event.key == pygame.K_UP:
+                velocity_y = - 2
+                velocity_x = 0
+            if event.key == pygame.K_DOWN:
+                velocity_y = 2
+                velocity_x = 0
+    snake_x = snake_x + velocity_x
+    snake_y = snake_y + velocity_y
+
+
+
+
+    gamewindow.fill(white)
+    pygame.draw.rect(gamewindow, black, [snake_x, snake_y, snake_size, snake_size])
+    pygame.draw.rect(gamewindow, red, [food_x, food_y, snake_size, snake_size])
+    pygame.display.update()
+
+    clock.tick(fps)
+
+pygame.quit()
+quit()
